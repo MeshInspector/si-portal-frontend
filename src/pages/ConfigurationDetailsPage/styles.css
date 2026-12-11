@@ -1,0 +1,57 @@
+.config-page-loading {
+  display: flex;
+  justify-content: center;
+  padding: 40px 0;
+}
+
+.config-container {
+  margin-bottom: 24px;
+  border: none;
+  width: 100%;
+  max-width: 900px;
+}
+
+.config-details-row {
+  margin-bottom: 24px;
+}
+
+.config-card-footer-container {
+  margin-top: 24px;
+  display: flex;
+  justify-content: flex-end;
+  width: 100%;
+}
+
+.config-value-noncopyable {
+  display: inline-block;
+  padding: 0 5px;
+}
+
+.used-in-effective-row {
+  margin-bottom: 24px;
+}
+
+.used-in-effective-container {
+  width: 100%;
+  max-width: 900px;
+  border: none;
+}
+
+.used-in-effective-title {
+  margin: 0 !important;
+  text-align: left !important;
+}
+
+.used-in-effective-container .ant-card-head-title {
+  text-align: left;
+}
+
+.used-in-effective-container .ant-table-container::before,
+.used-in-effective-container .ant-table-container::after {
+  display: none !important;
+  box-shadow: none !important;
+}
+
+.config-container .ant-table-cell {
+  overflow-wrap: anywhere;
+}

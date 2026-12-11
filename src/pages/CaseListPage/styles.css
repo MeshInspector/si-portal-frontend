@@ -1,0 +1,165 @@
+.cases-table-container.loading {
+  overflow: hidden;
+}
+
+.cases-table .ant-table-tbody > tr {
+  cursor: pointer;
+}
+
+.cases-table .cases-table-account-column {
+  max-width: 220px;
+  width: 220px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cases-table .case-refinement-origin {
+  margin-top: 2px;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--ant-color-text-tertiary, rgba(0, 0, 0, 0.45));
+  white-space: nowrap;
+}
+
+.cases-link-button {
+  margin-left: 16px;
+}
+
+.cases-loading {
+  min-height: 40vh;
+}
+
+.show-all-accounts-checkbox {
+  margin-right: 12px;
+}
+
+.filterInput {
+  width: 250px;
+}
+
+.case-type-filter {
+  width: 180px;
+}
+
+.created-at-filter {
+  width: 260px;
+}
+
+.cases-toolbar {
+  margin: 0 0 16px;
+  flex-wrap: wrap;
+  row-gap: 8px;
+}
+
+.cases-toolbar .page-search-container {
+  width: 320px;
+  padding: 0;
+}
+
+.cases-toolbar .show-all-accounts-checkbox {
+  margin-right: 0;
+}
+
+.filterInput .ant-select-selector {
+  max-height: 32px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.filterInput .ant-select-selection-overflow-item {
+  max-width: 200px;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.filterInput .ant-select-selection-placeholder,
+.filterInput .ant-select-selection-item {
+  text-align: left;
+  flex: none;
+}
+
+@media (max-width: 767px) {
+  .cases-toolbar > .ant-col {
+    flex: 1 1 100%;
+    max-width: 100%;
+    text-align: left;
+  }
+
+  .cases-toolbar .page-search-container,
+  .cases-toolbar .case-type-filter,
+  .cases-toolbar .created-at-filter,
+  .cases-toolbar .filterInput {
+    width: 100%;
+  }
+
+  .cases-toolbar .cases-toolbar-spacer {
+    display: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .cases-table.mobile-cards-table .ant-table-tbody > tr.ant-table-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 8px;
+    margin-bottom: 8px;
+    padding: 12px 14px;
+  }
+
+  .cases-table.mobile-cards-table .ant-table-tbody > tr.ant-table-row > td.ant-table-cell {
+    flex: none;
+    flex-direction: row;
+    align-items: center;
+    order: 5;
+  }
+
+  .cases-table.mobile-cards-table .ant-table-tbody > tr.ant-table-row > td.ant-table-cell::before {
+    display: none;
+  }
+
+  .cases-table.mobile-cards-table .ant-table-tbody > tr.ant-table-row > td.ant-table-cell:not(:has(*)),
+  .cases-table.mobile-cards-table .ant-table-tbody > tr.ant-table-row > td.ant-table-cell:has(.case-unlocked-badge) {
+    display: none;
+  }
+
+  .cases-table.mobile-cards-table .ant-table-tbody > tr.ant-table-row > td[data-label="Case ID"] {
+    flex: 1 1 auto;
+    flex-direction: column;
+    align-items: flex-start;
+    order: 1;
+    font-size: var(--font-size-subtitle);
+  }
+
+  .cases-table.mobile-cards-table .ant-table-tbody > tr.ant-table-row > td[data-label="Status"] {
+    order: 2;
+  }
+
+  .cases-table.mobile-cards-table .ant-table-tbody > tr.ant-table-row > td[data-label="Name"] {
+    flex: 1 1 100%;
+    order: 3;
+  }
+
+  .cases-table.mobile-cards-table .ant-table-tbody > tr.ant-table-row > td[data-label="Patient"],
+  .cases-table.mobile-cards-table .ant-table-tbody > tr.ant-table-row > td[data-label="Doctor"] {
+    flex: 1 1 40%;
+    order: 4;
+    font-size: var(--font-size-caption);
+  }
+
+  .cases-table.mobile-cards-table .ant-table-tbody > tr.ant-table-row > td[data-label="Patient"]::before,
+  .cases-table.mobile-cards-table .ant-table-tbody > tr.ant-table-row > td[data-label="Doctor"]::before,
+  .cases-table.mobile-cards-table .ant-table-tbody > tr.ant-table-row > td[data-label="Locked"]::before {
+    display: inline;
+    content: attr(data-label) ":";
+    margin-right: 4px;
+    font-size: var(--font-size-caption);
+  }
+
+  .cases-table.mobile-cards-table .ant-tag {
+    margin-inline-end: 0;
+  }
+}

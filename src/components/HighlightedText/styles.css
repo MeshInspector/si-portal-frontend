@@ -1,0 +1,5 @@
+.highlighted-text-mark {
+  background-color: var(--color-text-highlight-bg);
+  padding: 0 2px;
+  border-radius: 2px;
+}

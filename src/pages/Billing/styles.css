@@ -1,0 +1,292 @@
+.billing-page {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 0 24px 48px;
+  min-height: 100%;
+}
+
+.billing-page .billing-content {
+  max-width: 1080px;
+  width: 100%;
+}
+
+.billing-page .billing-summary-card {
+  height: 100%;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+}
+
+.billing-page .billing-summary-card .ant-card-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.billing-page .billing-plan-type-tag {
+  margin: 0;
+  font-size: 13px;
+  padding: 2px 10px;
+}
+
+.billing-page .billing-balance-amount {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.2;
+  margin: 0 0 16px;
+}
+
+.billing-page .billing-plan-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 20px;
+}
+
+.billing-page .billing-plan-status-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.billing-page .billing-plan-name {
+  font-size: 16px;
+}
+
+.billing-page .billing-plan-status-tag {
+  margin-left: 8px;
+}
+
+.billing-page .billing-plan-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: auto;
+}
+
+.billing-page .billing-plan-actions-right {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.billing-page .billing-payment-failed-alert {
+  margin-top: 6px;
+}
+
+.billing-page .billing-payment-description {
+  display: block;
+  margin-bottom: 20px;
+}
+
+.billing-page .billing-payment-actions {
+  display: flex;
+  margin-top: auto;
+}
+
+.billing-plans-page,
+.billing-credits-page {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 48px 24px;
+  min-height: 100%;
+}
+
+.billing-plans-page .billing-plans-content,
+.billing-credits-page .billing-credits-content {
+  max-width: 1080px;
+  width: 100%;
+}
+
+.billing-plans-page .billing-plans-title,
+.billing-credits-page .billing-credits-title {
+  margin-bottom: 8px !important;
+  text-align: center;
+}
+
+.billing-plans-page .billing-plans-subtitle,
+.billing-credits-page .billing-credits-subtitle {
+  display: block;
+  margin-bottom: 32px;
+  text-align: center;
+}
+
+.billing-plans-page .plan-card,
+.billing-credits-page .topup-card {
+  height: 100%;
+  text-align: center;
+}
+
+.billing-plans-page .plan-card--current {
+  border-color: #1677ff;
+}
+
+.billing-plans-page .plan-card--enterprise {
+  border-color: #722ed1;
+}
+
+.billing-plans-page .plan-card-header,
+.billing-credits-page .topup-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.billing-plans-page .plan-card-header h4,
+.billing-credits-page .topup-card-header h4 {
+  margin: 0 !important;
+}
+
+.billing-plans-page .plan-price,
+.billing-credits-page .topup-price {
+  font-size: 28px;
+  font-weight: 700;
+  margin: 16px 0 4px;
+}
+
+.billing-plans-page .plan-period,
+.billing-credits-page .topup-period {
+  margin-bottom: 16px;
+  display: block;
+}
+
+.billing-plans-page .plan-features,
+.billing-credits-page .topup-features {
+  text-align: left;
+  list-style: none;
+  padding: 0;
+  margin: 0 0 24px;
+}
+
+.billing-plans-page .plan-features li,
+.billing-credits-page .topup-features li {
+  padding: 4px 0;
+}
+
+.billing-plans-page .plan-features li::before,
+.billing-credits-page .topup-features li::before {
+  content: "✓ ";
+  color: var(--ant-color-success);
+  font-weight: 700;
+}
+
+.billing-credits-page .topup-bonus {
+  display: inline-block;
+  margin-bottom: 8px;
+}
+
+.product-pricing-subtitle {
+  color: var(--color-text-secondary);
+  margin-bottom: 16px;
+}
+
+.product-pricing-grid {
+  margin-top: 8px;
+}
+
+.product-pricing-card {
+  height: 100%;
+}
+
+.product-pricing-name {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.product-pricing-credits {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.product-pricing-credits-value {
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.product-pricing-credits-label {
+  color: var(--color-text-secondary);
+}
+
+.product-pricing-description {
+  color: var(--color-text-secondary);
+  text-align: left;
+  margin-bottom: 8px;
+}
+
+.product-pricing-features {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  text-align: left;
+}
+
+.product-pricing-features li {
+  padding: 4px 0;
+}
+
+.product-pricing-features li::before {
+  content: "✓ ";
+  color: var(--color-button-primary-bg);
+  font-weight: 700;
+}
+
+.billing-plans-page .plan-card,
+.billing-credits-page .topup-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.billing-plans-page .plan-card > .ant-card-body,
+.billing-credits-page .topup-card > .ant-card-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.billing-plans-page .plan-card > .ant-card-body > .ant-btn,
+.billing-credits-page .topup-card > .ant-card-body > .ant-btn {
+  margin-top: auto;
+}
+
+@media (max-width: 767px) {
+  .billing-page {
+    padding: 0 0 24px;
+  }
+
+  .billing-plans-page,
+  .billing-credits-page {
+    padding: 8px 0 24px;
+  }
+
+  .billing-plans-page .billing-plans-title,
+  .billing-credits-page .billing-credits-title {
+    font-size: 24px;
+  }
+
+  .billing-plans-page .billing-plans-subtitle,
+  .billing-credits-page .billing-credits-subtitle {
+    margin-bottom: 20px;
+  }
+
+  .billing-page .billing-plan-actions,
+  .billing-page .billing-plan-actions-right {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .billing-page .billing-payment-actions .ant-btn {
+    width: 100%;
+  }
+}

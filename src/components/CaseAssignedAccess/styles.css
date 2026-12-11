@@ -1,0 +1,22 @@
+.case-assigned-users {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 100%;
+}
+
+.case-assigned-users-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.case-assigned-users-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.case-assigned-users-hint {
+  cursor: help;
+}

@@ -1,0 +1,17 @@
+.roles-table .ant-table-tbody > tr {
+  cursor: pointer;
+}
+
+.roles-search {
+  width: 280px;
+}
+
+.roles-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.roles-managed-tag {
+  margin-inline-end: 0;
+}

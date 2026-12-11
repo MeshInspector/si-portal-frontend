@@ -1,0 +1,187 @@
+.sidebar {
+  overflow: visible;
+  height: calc(100vh - var(--navbar-height) - var(--session-banner-height, 0px));
+  background-color: var(--color-page-bg);
+  border-right: 1px solid var(--ant-color-border-secondary);
+  position: fixed;
+  top: calc(var(--navbar-height) + var(--session-banner-height, 0px));
+  left: 0;
+  z-index: 10;
+  transition: top 150ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sidebar {
+    transition: none;
+  }
+}
+
+.sidebar-toggle {
+  position: absolute;
+  top: 32px;
+  right: -12px;
+  width: 26px;
+  height: 26px;
+  border: 1px solid var(--color-text-inactive);
+  border-radius: 50%;
+  background-color: var(--color-card-bg);
+  color: color-mix(in srgb, var(--color-text-primary) 40%, var(--color-text-inactive));
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 11;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+}
+
+.sidebar-toggle:hover,
+.sidebar-toggle:active {
+  color: var(--color-text-primary);
+}
+
+.sidebar-toggle svg {
+  transform: rotate(90deg);
+  transition: transform 0.2s ease;
+  width: 20px;
+  height: 20px;
+  display: block;
+}
+
+.sidebar--collapsed .sidebar-toggle svg {
+  transform: rotate(270deg);
+}
+
+.sidebar .ant-layout-sider-children {
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar .ant-menu,
+.sidebar-drawer .ant-menu {
+  background-color: var(--color-page-bg);
+  border-right: none;
+  border-inline-end: none !important;
+}
+
+.sidebar .ant-menu-item,
+.sidebar-drawer .ant-menu-item {
+  color: var(--color-text-primary);
+  text-align: left;
+  justify-content: flex-start;
+  gap: 10px;
+}
+
+.sidebar .ant-menu-item:hover,
+.sidebar-drawer .ant-menu-item:hover {
+  background-color: var(--color-card-bg);
+  color: var(--color-text-primary);
+}
+
+.sidebar .ant-menu-item-selected,
+.sidebar-drawer .ant-menu-item-selected {
+  background-color: var(--color-sidebar-button-bg);
+  color: var(--color-text-primary);
+}
+
+.sidebar .ant-menu-item-selected::after,
+.sidebar-drawer .ant-menu-item-selected::after {
+  border-right-color: var(--color-sidebar-button-bg);
+}
+
+.sidebar .ant-menu-item-icon,
+.sidebar-drawer .ant-menu-item-icon {
+  color: var(--color-text-inactive);
+}
+
+.sidebar .ant-menu-title-content,
+.sidebar-drawer .ant-menu-title-content {
+  text-align: left;
+}
+
+.sidebar .ant-menu-item a,
+.sidebar-drawer .ant-menu-item a {
+  color: inherit;
+}
+
+.sidebar .ant-menu-title-content a::before,
+.sidebar-drawer .ant-menu-title-content a::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.sidebar .ant-menu-item-group-title,
+.sidebar-drawer .ant-menu-item-group-title {
+  text-align: left;
+}
+
+.sidebar .ant-menu-item-selected .ant-menu-item-icon,
+.sidebar-drawer .ant-menu-item-selected .ant-menu-item-icon {
+  color: var(--color-text-primary);
+}
+
+.sidebar-content {
+  flex: 1;
+  overflow: auto;
+}
+
+.sidebar-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border-top: 1px solid var(--ant-color-border-secondary);
+}
+
+.sidebar-drawer .sidebar-drawer-header {
+  flex: none;
+  height: var(--navbar-height, 64px);
+  padding: 0 8px 0 16px;
+  border-bottom: 1px solid var(--ant-color-border-secondary);
+  background-color: var(--color-page-bg);
+}
+
+.sidebar-drawer-logo {
+  display: block;
+  width: auto;
+  height: 24px;
+}
+
+.sidebar-drawer .ant-drawer-close {
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  font-size: 20px;
+}
+
+.sidebar-drawer .sidebar-drawer-body {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  background-color: var(--color-page-bg);
+}
+
+.sidebar-drawer .ant-menu-item {
+  height: 48px;
+  line-height: 48px;
+}
+
+.sidebar .ant-menu-item-icon,
+.sidebar-drawer .ant-menu-item-icon {
+  width: 1em;
+  height: 1em;
+}
+
+/* antd centers collapsed icons with text layout and % padding, which shifts them on expand */
+.sidebar .ant-menu-inline-collapsed > .ant-menu-item {
+  display: flex;
+  align-items: center;
+  padding-inline: 16.5px;
+}
+
+.sidebar-drawer-theme {
+  display: flex;
+  justify-content: center;
+  padding: 12px 16px;
+  border-top: 1px solid var(--ant-color-border-secondary);
+}

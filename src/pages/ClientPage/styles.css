@@ -1,0 +1,25 @@
+.client-page .client-billing-card {
+  margin-bottom: 24px;
+}
+
+.client-page .client-balance-amount {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.client-page .client-section-card {
+  margin-bottom: 24px;
+}
+
+.client-page .client-section-title {
+  margin: 0 !important;
+  text-align: left;
+}
+
+.client-page .client-invitations-pagination {
+  display: flex;
+  justify-content: flex-end;
+  gap: 4px;
+  padding: 16px;
+}

@@ -1,0 +1,23 @@
+.send-invitation-modal-content {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.send-invitation-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.send-invitation-label {
+  font-size: 14px;
+}
+
+.send-invitation-redirect-select {
+  width: 100%;
+}
+
+.send-invitation-custom-redirect {
+  margin-top: 4px;
+}

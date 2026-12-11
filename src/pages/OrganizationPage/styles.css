@@ -1,0 +1,148 @@
+.organization-page {
+  width: 100%;
+}
+
+.organization-info-card {
+  margin: 0 0 var(--block-gap) 0;
+}
+
+.organization-info-fields {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--item-gap);
+  text-align: left;
+}
+
+.organization-info-field {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+}
+
+.organization-info-name {
+  max-width: 500px;
+  width: 100%;
+}
+
+.organization-info-name-read {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  max-width: 100%;
+}
+
+.organization-info-name-value {
+  min-width: 0;
+}
+
+.organization-info-name-edit {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+
+.organization-info-name-edit .ant-input {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.organization-info-name-edit .ant-btn {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+}
+
+.organization-regions-list {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--ant-color-border-secondary, #f0f0f0);
+  border-radius: 8px;
+}
+
+.organization-region-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px;
+}
+
+.organization-region-row + .organization-region-row {
+  border-top: 1px solid var(--ant-color-border-secondary, #f0f0f0);
+}
+
+.organization-region-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.organization-region-actions {
+  display: inline-flex;
+  gap: 8px;
+}
+
+.organization-regions-hint {
+  font-size: var(--font-size-caption);
+}
+
+@media (min-width: 768px) {
+  .organization-regions-col {
+    border-left: 1px solid var(--ant-color-border-secondary, #f0f0f0);
+  }
+}
+
+.organization-tabs-extra {
+  margin-bottom: 12px;
+}
+
+.organization-tabs-extra .ant-space {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.organization-tabs-extra .ant-space-item {
+  flex: 1 1 auto;
+}
+
+.organization-tabs-extra .ant-space-item > .ant-btn {
+  width: 100%;
+}
+
+.organization-tabs-extra .members-search,
+.organization-tabs-extra .invitations-account-filter {
+  width: 100%;
+  min-width: 0;
+}
+
+@media (max-width: 767px) {
+  .organization-tabs-card .ant-tabs-tab {
+    padding: 10px 0;
+    font-size: var(--font-size-subtitle);
+  }
+
+  .organization-tabs-card .ant-tabs-tab + .ant-tabs-tab {
+    margin-left: 20px;
+  }
+
+  .organization-info-field {
+    font-size: var(--font-size-caption);
+  }
+}
+
+@media (max-width: 767px) {
+  .organization-tabs-card .ant-tabs-extra-content .ant-btn {
+    font-size: 18px;
+  }
+
+  .organization-tabs-card .ant-tabs-extra-content .ant-btn-icon svg {
+    width: 18px;
+    height: 18px;
+  }
+}

@@ -1,0 +1,65 @@
+.copyable-root {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  max-width: 100%;
+  vertical-align: middle;
+}
+
+.copyable-text {
+  font-size: inherit;
+  line-height: inherit;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+  flex: 0 1 auto;
+}
+
+.copyable-empty {
+  display: inline-block;
+  padding: 0 5px;
+}
+
+.copyable-icon-btn.ant-btn {
+  flex-shrink: 0;
+  color: var(--ant-color-text-tertiary, rgba(0, 0, 0, 0.45));
+  transition:
+    color 0.15s ease,
+    opacity 0.15s ease;
+}
+
+.copyable-icon-btn.ant-btn:hover {
+  color: var(--ant-color-primary, #1890ff);
+}
+
+.copyable-icon-btn.copyable-icon-btn--check {
+  color: var(--ant-color-success);
+}
+
+.ant-table-row .copyable-icon-btn.ant-btn {
+  opacity: 0;
+}
+
+.ant-table-row:hover .copyable-icon-btn.ant-btn,
+.ant-table-row .copyable-icon-btn.ant-btn:focus-visible {
+  opacity: 1;
+}
+
+/* Touch screens have no hover: a hidden copy button would still catch taps meant for the row */
+@media (hover: none) {
+  .ant-table-row .copyable-icon-btn.ant-btn {
+    display: none;
+  }
+
+  .ant-table-row.copy-on-touch .copyable-icon-btn.ant-btn {
+    display: inline-flex;
+    opacity: 1;
+  }
+
+  .copyable-icon-btn.ant-btn {
+    width: 44px;
+    height: 44px;
+    margin: -10px -10px -10px -6px;
+  }
+}

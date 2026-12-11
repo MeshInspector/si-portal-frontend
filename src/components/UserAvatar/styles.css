@@ -1,0 +1,6 @@
+.user-avatar.ant-avatar {
+  flex: none;
+  background: var(--color-button-primary-bg);
+  color: var(--color-button-primary-text);
+  font-weight: 600;
+}

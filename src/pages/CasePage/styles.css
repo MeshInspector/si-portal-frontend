@@ -1,0 +1,448 @@
+.case-title-container {
+  padding: 0;
+}
+
+.case-link-button {
+  margin-left: 24px;
+}
+
+.case-container {
+  margin-bottom: 24px;
+  border: none;
+}
+
+.files-title {
+  text-align: left;
+}
+
+.case-details-table {
+  padding-right: 24px;
+}
+
+/* antd Typography sets word-break: break-word (== overflow-wrap: anywhere),
+   which collapses a cell's min-content to one character on narrow screens */
+.case-details-table .ant-typography {
+  word-break: normal;
+  overflow-wrap: break-word;
+}
+
+.case-details-table .ant-table-tbody > tr > td:first-child {
+  white-space: nowrap;
+}
+
+.case-details-table .ant-table-content {
+  overflow-x: auto;
+}
+
+@media (max-width: 767px) {
+  .case-details-table {
+    padding-right: 0;
+  }
+}
+
+.case-details-row {
+  margin-bottom: 24px;
+}
+
+@media (max-width: 767px) {
+  .case-details-row {
+    margin-bottom: var(--block-gap);
+  }
+}
+
+.case-page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.case-details-row .ant-card {
+  height: 100%;
+  margin-bottom: 0;
+}
+
+/* The column takes the height of the case card; comments scroll inside it instead of stretching the row */
+.case-side-column {
+  position: relative;
+  min-height: 400px;
+}
+
+.case-details-row .case-side-column .comments-panel.ant-card {
+  position: absolute;
+  inset: 0;
+  height: auto;
+  max-height: none;
+}
+
+.case-card-footer-container {
+  margin: 32px 0 24px;
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  align-items: center;
+}
+
+.case-value-noncopyable {
+  display: inline-block;
+  padding: 0 5px;
+}
+
+@media (max-width: 767px) {
+  .case-details-table .ant-table-content table {
+    display: block;
+    width: 100%;
+  }
+
+  .case-details-table colgroup {
+    display: none;
+  }
+
+  .case-details-table .ant-table-content {
+    overflow: visible;
+  }
+
+  .case-details-table .ant-table-tbody {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .case-details-table .ant-table-tbody > tr {
+    display: grid;
+    grid-template-columns: 104px minmax(0, 1fr);
+    align-items: center;
+    column-gap: 12px;
+    padding: 4px 0;
+    border-top: 1px solid var(--ant-color-border-secondary, rgba(5, 5, 5, 0.06));
+    order: 10;
+  }
+
+  .case-details-table .ant-table.ant-table-small .ant-table-tbody > tr > td.ant-table-cell {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    min-height: 32px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    text-align: left;
+    overflow-wrap: anywhere;
+  }
+
+  .case-details-table .ant-table-tbody > tr > td:first-child {
+    font-size: var(--font-size-caption);
+    line-height: 18px;
+    color: var(--color-text-secondary);
+  }
+
+  .case-details-table .ant-table-tbody > tr > td:first-child .ant-typography {
+    font-weight: 400;
+    color: inherit;
+  }
+
+  .case-details-table .ant-table-tbody > tr > td:last-child {
+    font-size: var(--font-size-text);
+  }
+
+  .case-details-table .ant-table-tbody > tr > td:last-child > * {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .case-details-table .ant-table-tbody > tr::before {
+    grid-column: 1 / -1;
+    padding: 0 0 4px;
+    font-size: var(--font-size-caption);
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--color-text-secondary);
+  }
+
+  .case-details-table .ant-table-tbody > tr.case-field-patient,
+  .case-details-table .ant-table-tbody > tr.case-field-status,
+  .case-details-table .ant-table-tbody > tr.case-field-description,
+  .case-details-table .ant-table-tbody > tr.case-field-createdAt {
+    margin-top: 12px;
+    border-top: none;
+  }
+
+  .case-details-table .ant-table-tbody > tr.case-field-patient::before {
+    content: "Case";
+  }
+
+  .case-details-table .ant-table-tbody > tr.case-field-status::before {
+    content: "Status";
+  }
+
+  .case-details-table .ant-table-tbody > tr.case-field-description::before {
+    content: "Description";
+  }
+
+  .case-details-table .ant-table-tbody > tr.case-field-createdAt::before {
+    content: "Info";
+  }
+
+  .case-details-table .ant-table-tbody > tr.case-field-caseName,
+  .case-details-table .ant-table-tbody > tr.case-field-description {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .case-details-table .ant-table.ant-table-small .ant-table-tbody > tr.case-field-caseName > td:first-child,
+  .case-details-table .ant-table.ant-table-small .ant-table-tbody > tr.case-field-description > td:first-child {
+    display: none;
+  }
+
+  .case-details-table .ant-table-tbody > tr.case-field-caseName {
+    border-top: none;
+    order: 1;
+  }
+
+  .case-details-table .ant-table-tbody > tr.case-field-caseName > td:last-child {
+    font-size: var(--font-size-title);
+    font-weight: 600;
+  }
+
+  .case-details-table .ant-table-tbody > tr.case-field-patient {
+    order: 2;
+  }
+
+  .case-details-table .ant-table-tbody > tr.case-field-doctor {
+    order: 3;
+  }
+
+  .case-details-table .ant-table-tbody > tr.case-field-externalId,
+  .case-details-table .ant-table-tbody > tr.case-field-refinedCase,
+  .case-details-table .ant-table-tbody > tr.case-field-refinements {
+    order: 4;
+  }
+
+  .case-details-table .ant-table-tbody > tr.case-field-status {
+    order: 5;
+  }
+
+  .case-details-table .ant-table-tbody > tr.case-field-approvalStatus {
+    order: 6;
+  }
+
+  .case-details-table .ant-table-tbody > tr.case-field-locked,
+  .case-details-table .ant-table-tbody > tr.case-field-syncing {
+    order: 7;
+  }
+
+  .case-details-table .ant-table-tbody > tr.case-field-caseType {
+    order: 8;
+  }
+
+  .case-details-table .ant-table-tbody > tr.case-field-description {
+    order: 11;
+  }
+
+  .case-details-table .ant-table-tbody > tr.case-field-createdAt {
+    order: 20;
+  }
+
+  .case-details-table .ant-table-tbody > tr.case-field-updatedAt {
+    order: 21;
+  }
+
+  .case-details-table .ant-table-tbody > tr.case-field-credits {
+    order: 22;
+  }
+
+  .case-details-table .ant-table-tbody > tr.case-field-accountName {
+    order: 23;
+  }
+
+  .case-details-table .ant-table-tbody > tr.case-field-accountUid {
+    order: 24;
+  }
+
+  .case-details-table .ant-table-tbody > tr.case-field-createdAt > td:last-child,
+  .case-details-table .ant-table-tbody > tr.case-field-updatedAt > td:last-child,
+  .case-details-table .ant-table-tbody > tr.case-field-credits > td:last-child,
+  .case-details-table .ant-table-tbody > tr.case-field-accountName > td:last-child,
+  .case-details-table .ant-table-tbody > tr.case-field-accountUid > td:last-child {
+    font-size: var(--font-size-caption);
+    color: var(--color-text-secondary);
+  }
+
+  .case-details-table .editable-field-read,
+  .case-details-table td .copyable-root {
+    display: flex;
+    align-items: center;
+    width: 100%;
+  }
+
+  .case-details-table .editable-field-read > .copyable-root,
+  .case-details-table .editable-field-read > .copyable-empty,
+  .case-details-table td .copyable-text {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .case-details-table td .copyable-text {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .case-details-table .ant-table-tbody > tr.case-field-accountName td .copyable-text {
+    white-space: nowrap;
+  }
+
+  .case-details-table .copyable-empty {
+    padding: 0;
+    color: var(--color-text-secondary);
+  }
+
+  .case-details-table .editable-field-read > .ant-btn {
+    width: 40px;
+    height: 40px;
+    margin-block: -4px;
+  }
+
+  .case-details-table .case-value-noncopyable {
+    display: block;
+    padding: 0;
+  }
+
+  .case-details-table .case-value-noncopyable > .ant-space {
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .case-details-table .case-assigned-users {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .case-card-footer-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    width: 100%;
+    margin: 20px 0 16px;
+  }
+
+  .case-card-footer-container > .ant-space-item {
+    flex: 1 1 140px;
+  }
+
+  .case-card-footer-container > .ant-space-item:has(.account-selector) {
+    flex-basis: 100%;
+  }
+
+  .case-card-footer-container .ant-space:has(.account-selector) {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .case-card-footer-container > .ant-space-item > *,
+  .case-card-footer-container .ant-space .ant-space-item {
+    width: 100%;
+  }
+
+  .case-card-footer-container .ant-btn,
+  .case-card-footer-container .ant-select {
+    width: 100%;
+    height: 40px;
+  }
+
+  .case-card-footer-container .ant-btn {
+    padding-inline: 8px;
+  }
+}
+
+.case-sheet-buttons {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: var(--section-gap);
+}
+
+.case-sheet-buttons .ant-btn {
+  padding-inline: 8px;
+}
+
+/* scroll areas run edge to edge with child margins so the scrollbar stays at the screen edge */
+.case-sheet .case-sheet-body {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 0 0 8px;
+  background: var(--color-card-bg);
+}
+
+.case-sheet .details-panel.ant-card,
+.case-sheet .details-panel > .ant-card-body,
+.case-sheet .details-tabs,
+.case-sheet .filelistcard-panel,
+.case-sheet .historycard-panel,
+.case-sheet .filelistcard-table-wrap,
+.case-sheet .filelistcard-panel .ant-table-wrapper,
+.case-sheet .historycard-panel .ant-table-wrapper,
+.case-sheet .details-tabs .ant-spin-nested-loading,
+.case-sheet .details-tabs .ant-spin-container {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  height: 100%;
+  margin: 0;
+}
+
+.case-sheet .details-tabs > .ant-tabs-content-holder {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.case-sheet .details-tabs .ant-tabs-content,
+.case-sheet .details-tabs .ant-tabs-tabpane-active,
+.case-sheet .details-tabs .comments-panel.ant-card {
+  height: 100%;
+}
+
+.case-sheet .details-tabs .ant-table-wrapper .ant-table,
+.case-sheet .details-tabs .comments-list {
+  flex: 1;
+  min-height: 0;
+  max-height: none;
+  overflow-y: auto;
+}
+
+.case-sheet .details-tabs > .ant-tabs-nav,
+.case-sheet .filelistcard-header,
+.case-sheet .historycard-header,
+.case-sheet .filelistcard-selection-bar,
+.case-sheet .comment-input-container,
+.case-sheet .comment-item.ant-list-item,
+.case-sheet .mobile-cards-table .ant-table-tbody > tr {
+  flex: none;
+  margin-inline: var(--page-padding);
+}
+
+.case-sheet .details-tabs .ant-table-wrapper .ant-table-pagination.ant-pagination {
+  flex: none;
+  row-gap: 4px;
+  margin: 8px var(--page-padding) 0;
+}
+
+.case-sheet .details-tabs .ant-pagination-total-text {
+  height: 20px;
+  line-height: 20px;
+}
+
+.case-sheet .ant-drawer-close {
+  width: 44px;
+  height: 44px;
+  margin-block: -11px;
+  margin-inline-end: -10px;
+  font-size: 20px;
+}

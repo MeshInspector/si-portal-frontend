@@ -1,0 +1,77 @@
+.mesh-viewer-root {
+  position: relative;
+  width: 100%;
+  background: var(--color-page-bg);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.mesh-viewer-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.mesh-viewer-controls {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: flex;
+  gap: 4px;
+  z-index: 1;
+}
+
+.mesh-viewer-loading,
+.mesh-viewer-error {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-page-bg);
+}
+
+.mesh-viewer-ring-wrap {
+  position: relative;
+  width: 80px;
+  height: 80px;
+}
+
+.mesh-viewer-ring {
+  width: 80px;
+  height: 80px;
+  transform: rotate(-90deg);
+}
+
+.mesh-viewer-ring-track {
+  fill: none;
+  stroke: rgba(0, 0, 0, 0.12);
+  stroke-width: 5;
+}
+
+html[data-theme="dark"] .mesh-viewer-ring-track {
+  stroke: rgba(255, 255, 255, 0.16);
+}
+
+.mesh-viewer-ring-fill {
+  fill: none;
+  stroke: var(--color-button-primary-bg);
+  stroke-width: 5;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.15s ease;
+}
+
+.mesh-viewer-ring-label {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.mesh-viewer-webgl-fallback {
+  padding: 24px;
+}

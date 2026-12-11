@@ -1,0 +1,27 @@
+.breadcrumbs-row {
+  margin: var(--item-gap) 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+html[data-theme="light"] .breadcrumbs-row .ant-breadcrumb a {
+  color: #969696;
+}
+
+.breadcrumbs-parent.ant-btn {
+  padding: 0;
+}
+
+.breadcrumbs-parent {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 44px;
+  font-size: var(--font-size-text);
+}
+
+.breadcrumbs-row .breadcrumbs-parent,
+.breadcrumbs-row .breadcrumbs-parent.ant-btn:not(:disabled) {
+  color: var(--ant-color-text-description);
+}

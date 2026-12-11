@@ -1,0 +1,4 @@
+.navbar-ghost {
+  height: calc(var(--navbar-height) + var(--session-banner-height, 0px));
+  visibility: hidden;
+}

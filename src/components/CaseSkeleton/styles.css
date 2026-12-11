@@ -1,0 +1,24 @@
+.case-skeleton-root {
+  margin-bottom: 24px;
+  display: flex;
+  gap: 24px;
+}
+
+.case-skeleton-left {
+  flex: 4;
+}
+
+.case-skeleton-right {
+  flex: 3;
+}
+
+.case-skeleton-title {
+  display: flex;
+  align-items: center;
+  justify-content: start;
+}
+
+.case-skeleton-button {
+  width: 32px;
+  height: 32px;
+}

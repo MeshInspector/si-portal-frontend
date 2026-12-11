@@ -1,0 +1,23 @@
+.editable-field-read {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  max-width: 100%;
+}
+
+.editable-field-edit {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+
+.editable-field-edit .ant-input {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.editable-field-edit .ant-btn {
+  flex: none;
+}

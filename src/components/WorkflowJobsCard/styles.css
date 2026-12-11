@@ -1,0 +1,10 @@
+.workflow-jobs-title {
+  text-align: left;
+  margin-bottom: 16px;
+}
+
+.workflow-jobs-more {
+  display: flex;
+  justify-content: center;
+  margin-top: 16px;
+}

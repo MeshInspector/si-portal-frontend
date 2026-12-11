@@ -1,0 +1,88 @@
+.api-guide-collapse.ant-collapse,
+.api-keys-table {
+  text-align: left;
+}
+
+.api-keys-value {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.api-keys-masked {
+  font-family: var(--ant-font-family-code, monospace);
+}
+
+.api-guide-collapse.ant-collapse {
+  margin-bottom: 16px;
+  background: var(--ant-color-fill-quaternary, rgba(0, 0, 0, 0.02));
+  border-radius: var(--ant-border-radius-lg, 8px);
+}
+
+.api-guide-collapse .ant-collapse-header {
+  align-items: center;
+}
+
+.api-guide-label {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.api-guide-step {
+  margin-bottom: 20px;
+}
+
+.api-guide-step:last-child {
+  margin-bottom: 0;
+}
+
+.api-guide-step h5.ant-typography {
+  margin-top: 0;
+  margin-bottom: 8px;
+}
+
+.api-guide-caption.ant-typography {
+  margin-bottom: 4px;
+}
+
+@media (max-width: 767px) {
+  .api-keys-table.mobile-cards-table .ant-table-tbody > tr.ant-table-row > td.ant-table-cell:last-child {
+    position: absolute;
+    top: 6px;
+    right: var(--card-padding);
+  }
+
+  .api-keys-table.mobile-cards-table .ant-table-tbody > tr.ant-table-row > td.ant-table-cell:first-child {
+    padding-right: 44px;
+  }
+
+  .api-keys-table.mobile-cards-table .ant-table-tbody > tr.ant-table-row > td[data-label="Key"] {
+    grid-column: 1 / -1;
+  }
+
+  .api-keys-table .api-keys-value,
+  .api-keys-table .api-keys-value .copyable-root {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .api-keys-table .api-keys-value .copyable-root,
+  .api-keys-table .api-keys-masked {
+    flex: 1;
+  }
+
+  .api-keys-table .api-keys-value .copyable-text,
+  .api-keys-table .api-keys-masked {
+    font-family: var(--ant-font-family-code, monospace);
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .api-keys-table .ant-btn {
+    width: 40px;
+    height: 40px;
+  }
+}

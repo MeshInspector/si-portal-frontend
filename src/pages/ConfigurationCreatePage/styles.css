@@ -1,0 +1,23 @@
+.config-create-row {
+  margin-bottom: 24px;
+}
+
+.config-create-container {
+  margin-bottom: 24px;
+  border: none;
+}
+
+.config-create-container .ant-form-item-explain,
+.config-create-container .ant-form-item-explain-error {
+  text-align: left;
+  padding-left: 0;
+  margin-left: 0;
+}
+
+.config-create-footer {
+  margin-top: 8px;
+  margin-bottom: 8px;
+  display: flex;
+  justify-content: flex-end;
+  width: 100%;
+}

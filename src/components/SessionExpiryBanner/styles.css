@@ -1,0 +1,28 @@
+.session-expiry-banner {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 30;
+  height: 44px;
+  margin: 0;
+  border-radius: 0;
+  border-left: none;
+  border-right: none;
+  animation: session-expiry-banner-slide-in 150ms ease-out;
+}
+
+@keyframes session-expiry-banner-slide-in {
+  from {
+    transform: translateY(-100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .session-expiry-banner {
+    animation: none;
+  }
+}

@@ -1,0 +1,7 @@
+.users-table .ant-table-tbody > tr {
+  cursor: pointer;
+}
+
+.members-search {
+  width: 280px;
+}

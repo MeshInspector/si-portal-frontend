@@ -1,0 +1,24 @@
+.group-page-loading {
+  display: flex;
+  justify-content: center;
+  padding: 40px 0;
+}
+
+.group-page .page-title {
+  margin-bottom: 0;
+}
+
+.group-form {
+  display: flex;
+  flex-direction: column;
+  padding-top: 4px;
+}
+
+.group-form-actions {
+  margin-top: 4px;
+}
+
+.group-form-actions .ant-form-item-control-input-content {
+  display: flex;
+  gap: 12px;
+}

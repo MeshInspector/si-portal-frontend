@@ -1,0 +1,28 @@
+.role-page-loading {
+  display: flex;
+  justify-content: center;
+  padding: 40px 0;
+}
+
+.role-page .page-title {
+  margin-bottom: 0;
+}
+
+.role-page-alert {
+  margin-bottom: 16px;
+}
+
+.role-form {
+  display: flex;
+  flex-direction: column;
+  padding-top: 4px;
+}
+
+.role-form-actions {
+  margin-top: 4px;
+}
+
+.role-form-actions .ant-form-item-control-input-content {
+  display: flex;
+  gap: 12px;
+}

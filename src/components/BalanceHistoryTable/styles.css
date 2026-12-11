@@ -1,0 +1,18 @@
+.balance-history-card {
+  margin-top: 24px;
+}
+
+.balance-history-card .balance-history-title {
+  margin: 0 !important;
+  text-align: left;
+}
+
+.balance-history-amount--positive {
+  color: var(--ant-color-success);
+  font-weight: 600;
+}
+
+.balance-history-amount--negative {
+  color: var(--color-danger);
+  font-weight: 600;
+}

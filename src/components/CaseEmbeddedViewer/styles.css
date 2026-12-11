@@ -1,0 +1,30 @@
+.case-embedded-viewer {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  height: calc(100dvh - 160px);
+  min-height: 480px;
+}
+
+.case-embedded-viewer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.case-embedded-viewer-header .page-card-title {
+  margin: 0;
+}
+
+.case-embedded-viewer-frame {
+  flex: 1;
+  width: 100%;
+  border: 0;
+  border-radius: 8px;
+  background: var(--color-card-bg);
+}
+
+.case-embedded-viewer-spin {
+  margin: auto;
+}

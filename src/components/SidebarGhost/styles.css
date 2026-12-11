@@ -1,0 +1,6 @@
+.sidebar-ghost {
+  height: calc(100vh - var(--navbar-height) - var(--session-banner-height, 0px));
+  width: var(--sidebar-width);
+  flex: 0 0 var(--sidebar-width);
+  visibility: hidden;
+}

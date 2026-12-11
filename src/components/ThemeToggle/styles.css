@@ -1,0 +1,11 @@
+.theme-toggle {
+  align-self: center;
+}
+
+.theme-toggle.ant-switch .ant-switch-inner .ant-switch-inner-checked,
+.theme-toggle.ant-switch .ant-switch-inner .ant-switch-inner-unchecked {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+}

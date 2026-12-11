@@ -1,0 +1,65 @@
+.user-profile-fields {
+  display: flex;
+  flex-direction: column;
+}
+
+.user-profile-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 8px;
+  text-align: left;
+}
+
+.user-profile-row:not(:last-child) {
+  border-bottom: 1px solid var(--ant-color-border-secondary);
+}
+
+.user-profile-label {
+  flex: 0 0 120px;
+}
+
+.user-profile-value {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.user-profile-password {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  justify-content: space-between;
+}
+
+.change-password-modal .ant-modal-body {
+  padding-top: 12px;
+  border-radius: 16px;
+}
+
+.change-password-modal .change-password-form .ant-form-item:last-child {
+  margin-bottom: 0;
+}
+
+.change-password-modal .ant-modal-footer {
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid var(--ant-color-border-secondary);
+}
+
+@media (max-width: 575px) {
+  .user-profile-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    padding: 12px 0;
+  }
+
+  .user-profile-label {
+    flex: none;
+  }
+
+  .user-profile-value {
+    width: 100%;
+    overflow-wrap: anywhere;
+  }
+}

@@ -1,0 +1,192 @@
+.case-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.case-header-actions-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.case-header-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding-bottom: 2px;
+  color: var(--color-text-primary);
+  border-bottom: 1px solid currentColor;
+}
+
+.case-header-link:hover {
+  color: color-mix(in srgb, var(--color-text-primary) 70%, transparent);
+}
+
+.case-header-copy-link.ant-btn {
+  background: var(--color-card-bg);
+  color: var(--color-text-primary);
+  border-radius: 6px;
+}
+
+.patient-viewer-button.ant-btn {
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.patient-viewer-button.ant-btn:disabled {
+  background: color-mix(in srgb, var(--color-text-primary) 35%, var(--color-page-bg));
+  color: #fff;
+}
+
+.patient-viewer-button.ant-btn:not(:disabled),
+.patient-viewer-button.ant-btn:not(:disabled):hover,
+.patient-viewer-button.ant-btn:not(:disabled):active {
+  background: var(--color-button-primary-bg);
+  border-color: transparent;
+  color: var(--color-button-primary-text);
+}
+
+.patient-viewer-button.ant-btn:not(:disabled):hover,
+.patient-viewer-button.ant-btn:not(:disabled):active {
+  background: color-mix(in srgb, var(--color-button-primary-bg) 85%, #000);
+}
+
+.patient-viewer-hint {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.patient-viewer-hint-title {
+  font-weight: 600;
+}
+
+.patient-viewer-hint .ant-btn {
+  background: #fff;
+  color: #181a1d;
+  border-color: transparent;
+}
+
+.patient-viewer-panel {
+  /* fixed: the antd dropdown popup stretches to the viewport when the panel is auto-width */
+  width: 360px;
+  padding: 16px;
+  border-radius: 12px;
+  background: var(--color-card-bg);
+  box-shadow: 0 6px 16px rgb(0 0 0 / 12%);
+}
+
+.patient-viewer-panel-hint {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-bottom: 12px;
+  margin-bottom: 16px;
+  border-bottom: 1px dotted color-mix(in srgb, var(--color-text-primary) 25%, transparent);
+  color: color-mix(in srgb, var(--color-text-primary) 55%, transparent);
+}
+
+@media (max-width: 767px) {
+  .case-header-actions {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    font-size: var(--font-size-caption);
+  }
+
+  .case-header-actions-group {
+    min-width: 0;
+    gap: 4px;
+  }
+
+  /* text underline follows wrapped words, a border would span the whole box */
+  .case-header-link {
+    display: inline;
+    justify-self: start;
+    min-width: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+    text-align: left;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    text-wrap: balance;
+  }
+
+  .case-header-link .anticon {
+    margin-left: 4px;
+  }
+
+  .case-header-actions > .patient-viewer-button.ant-btn {
+    width: 100%;
+    height: auto;
+    min-height: 40px;
+    padding: 4px 8px;
+    font-size: var(--font-size-caption);
+    white-space: normal;
+  }
+
+  .patient-viewer-panel {
+    width: calc(100vw - 32px);
+  }
+}
+
+@media (hover: none) {
+  .case-header-copy-link.ant-btn {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+.patient-viewer-links {
+  border: 1px solid color-mix(in srgb, var(--color-text-primary) 12%, transparent);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.patient-viewer-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 8px 10px 14px;
+}
+
+.patient-viewer-link + .patient-viewer-link {
+  border-top: 1px solid color-mix(in srgb, var(--color-text-primary) 12%, transparent);
+}
+
+.patient-viewer-link-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.patient-viewer-link-name.ant-typography {
+  color: var(--color-text-primary);
+}
+
+.patient-viewer-link-expiry {
+  font-size: 12px;
+  color: color-mix(in srgb, var(--color-text-primary) 55%, transparent);
+}
+
+.patient-viewer-link.is-expired .patient-viewer-link-expiry {
+  color: var(--color-danger);
+}
+
+.patient-viewer-link-actions {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 2px;
+}
+
+.patient-viewer-link-actions .ant-btn-text {
+  color: var(--color-text-primary);
+}

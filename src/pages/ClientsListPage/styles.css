@@ -1,0 +1,7 @@
+.clients-table .ant-table-tbody > tr {
+  cursor: pointer;
+}
+
+.clients-search {
+  width: 280px;
+}

@@ -1,0 +1,30 @@
+.invitations-pagination {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 4px;
+  margin-top: 16px;
+  padding: 0 16px 16px;
+}
+
+.invitations-account-filter {
+  min-width: 220px;
+}
+
+@media (max-width: 767px) {
+  .invitations-table.mobile-cards-table .ant-table-tbody > tr.ant-table-row > td.ant-table-cell:last-child {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+  }
+
+  .invitations-table.mobile-cards-table .ant-table-tbody > tr.ant-table-row > td.ant-table-cell:first-child {
+    padding-right: 44px;
+  }
+
+  .invitations-table.mobile-cards-table .ant-table-tbody > tr.ant-table-row > td.ant-table-cell:last-child .ant-btn {
+    width: 40px;
+    height: 40px;
+    font-size: 18px;
+  }
+}

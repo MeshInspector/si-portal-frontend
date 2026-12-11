@@ -1,0 +1,26 @@
+.details-panel {
+  border: none;
+}
+
+.details-tabs .ant-tabs-nav .ant-tabs-tab {
+  padding: 12px 0;
+}
+
+.details-tabs.ant-tabs .ant-tabs-tab + .ant-tabs-tab {
+  margin-left: 24px;
+}
+
+@media (max-width: 767px) {
+  html[data-theme] .details-panel.ant-card {
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .details-panel .ant-pagination .ant-pagination-item {
+    background: transparent;
+  }
+
+  .details-panel.page-card .ant-card-body {
+    padding: 0;
+  }
+}

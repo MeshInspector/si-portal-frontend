@@ -1,0 +1,7 @@
+.groups-table .ant-table-tbody > tr {
+  cursor: pointer;
+}
+
+.groups-search {
+  width: 280px;
+}

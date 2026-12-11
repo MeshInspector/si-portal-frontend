@@ -1,0 +1,49 @@
+.history-title {
+  text-align: left;
+}
+
+.historycard-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.historycard-filter {
+  width: 25%;
+}
+
+@media (max-width: 767px) {
+  .historycard-header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+
+  .historycard-filter {
+    width: 100%;
+  }
+
+  .mobile-cards-table .ant-table-tbody > tr.ant-table-row > td[data-label="Action"] {
+    grid-column: 1 / -1;
+  }
+
+  .mobile-cards-table .ant-table-tbody > tr.ant-table-row > td[data-label="Actor"] {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    gap: 4px;
+    order: 1;
+    font-size: var(--font-size-caption);
+    color: var(--color-text-secondary);
+  }
+
+  .mobile-cards-table .ant-table-tbody > tr.ant-table-row > td[data-label="Actor"]::before {
+    content: attr(data-label) ":";
+    font-size: var(--font-size-caption);
+    line-height: inherit;
+  }
+
+  .mobile-cards-table .ant-table-tbody > tr.ant-table-row > td[data-label="Action"]::before {
+    display: none;
+  }
+}

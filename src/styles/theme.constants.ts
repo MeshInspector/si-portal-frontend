@@ -1,0 +1,50 @@
+export type ThemeMode = "light" | "dark"
+
+export const THEME_COLORS = {
+  light: {
+    pageBg: "#EEF0F5",
+    appBg: "#EEF0F5",
+    cardBg: "#FFFFFF",
+    tableBg: "#FFFFFF",
+    cardText: "#181A1D",
+    textSecondary: "rgba(0, 0, 0, 0.30)",
+    textInactive: "#DBDDE5",
+    buttonPrimaryBg: "#1C9C01",
+    buttonPrimaryText: "#FFFFFF",
+    sidebarButtonBg: "#DDE7D8",
+    danger: "#E1413F",
+    tableRowSelectedBg: "#E6F4FF",
+    textHighlightBg: "#FFD54F",
+  },
+  dark: {
+    pageBg: "#181A1D",
+    appBg: "#181A1D",
+    cardBg: "#1A1E23",
+    tableBg: "#1A1E23",
+    cardText: "#E7EAF0",
+    textSecondary: "rgba(255, 255, 255, 0.65)",
+    textInactive: "#7E8696",
+    buttonPrimaryBg: "#22B60A",
+    buttonPrimaryText: "#FFFFFF",
+    sidebarButtonBg: "#1E2B1F",
+    danger: "#FF5E5C",
+    tableRowSelectedBg: "#111A2C",
+    textHighlightBg: "#665212",
+  },
+} as const
+
+export const THEME_CSS_VARIABLES = {
+  pageBg: "--color-page-bg",
+  appBg: "--app-bg",
+  cardBg: "--color-card-bg",
+  tableBg: "--color-table-bg",
+  cardText: "--color-text-primary",
+  textSecondary: "--color-text-secondary",
+  textInactive: "--color-text-inactive",
+  buttonPrimaryBg: "--color-button-primary-bg",
+  buttonPrimaryText: "--color-button-primary-text",
+  sidebarButtonBg: "--color-sidebar-button-bg",
+  danger: "--color-danger",
+  tableRowSelectedBg: "--color-table-row-selected-bg",
+  textHighlightBg: "--color-text-highlight-bg",
+} as const
