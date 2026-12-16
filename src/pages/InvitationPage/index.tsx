@@ -1,17 +1,21 @@
 import { useMutation, useQuery } from "@tanstack/react-query"
 import { useNavigate, useParams } from "@tanstack/react-router"
 import { Button, Result, Skeleton, Space } from "antd"
+import { useEffect } from "react"
 import { useUserPermissions } from "../../contexts/AuthPermissionsContext.tsx"
 import { usePortalAuth } from "../../contexts/PortalAuthContext.tsx"
 import { useNotifications } from "../../hooks/use-notifications.hook.ts"
 import { AmsApiService } from "../../services"
 import { EInvitationStatus } from "../../types/invitation.ts"
 
+// redirectTo is typed in by an account admin, so only web and desktop app links are followed
+const SAFE_REDIRECT = /^(https?|smileinspector):\/\//i
+
 const InvitationPage = () => {
   const { uid } = useParams({ from: "/invitations/$uid" })
   const navigate = useNavigate()
   const { signOut } = usePortalAuth()
-  const { user } = useUserPermissions()
+  const { user, isLoading: isUserLoading } = useUserPermissions()
   const { notification } = useNotifications()
 
   const {
@@ -33,7 +37,17 @@ const InvitationPage = () => {
 
   const goToCases = () => navigate({ to: "/cases" })
 
-  if (isLoading) {
+  // Keycloak sign-up accepts the invitation itself, so a new user lands here already in the account
+  const joinedOnSignUp = invitation?.status === EInvitationStatus.ACCEPTED && invitation.accountUid === user.accountUid
+
+  useEffect(() => {
+    if (joinedOnSignUp) {
+      const redirectTo = invitation?.redirectTo
+      window.location.replace(redirectTo && SAFE_REDIRECT.test(redirectTo) ? redirectTo : "/cases")
+    }
+  }, [joinedOnSignUp, invitation?.redirectTo])
+
+  if (isLoading || isUserLoading || joinedOnSignUp) {
     return <Skeleton active />
   }
 

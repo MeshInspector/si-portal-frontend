@@ -17,6 +17,7 @@ export interface InvitationResponse {
   invitedByUid: string
   roleUids?: string[]
   emailSent?: boolean
+  redirectTo?: string | null
 }
 
 export interface InvitationListResponse {
