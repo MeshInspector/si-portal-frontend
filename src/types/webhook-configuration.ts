@@ -40,3 +40,32 @@ export interface WebhookConfigurationListResponse {
 export interface WebhookEventTypesResponse {
   items: string[]
 }
+
+export type WebhookDeliveryStatus = "DELIVERED" | "FAILED" | "REJECTED"
+
+export interface WebhookTestResult {
+  status: WebhookDeliveryStatus
+  attempts: number
+  httpStatus: number | null
+  error: string | null
+  durationMs: number
+}
+
+export interface WebhookDelivery extends WebhookTestResult {
+  eventId: string
+  eventType: string
+  url: string
+  createdAt: string
+}
+
+export interface WebhookDeliveryPage {
+  items: WebhookDelivery[]
+  nextCursor: string | null
+}
+
+export interface WebhookDeliveriesQueryParams {
+  eventType?: string
+  status?: WebhookDeliveryStatus
+  cursor?: string
+  limit?: number
+}

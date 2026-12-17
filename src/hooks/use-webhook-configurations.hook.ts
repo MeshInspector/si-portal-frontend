@@ -2,7 +2,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 import { useEffect } from "react"
 
 import { WebhookApiService } from "../services"
-import type { WebhookConfiguration } from "../types/webhook-configuration.ts"
+import type { WebhookConfiguration, WebhookTestResult } from "../types/webhook-configuration.ts"
 import { useNotifications } from "./use-notifications.hook.ts"
 
 const WEBHOOK_CONFIGURATIONS_KEY = ["webhook-configurations"]
@@ -56,6 +56,31 @@ export const useWebhookConfigurations = () => {
     },
   })
 
+  const testWebhookMutation = useMutation<WebhookTestResult, Error, string>({
+    mutationFn: (eventType: string) => WebhookApiService.testWebhookConfiguration(eventType),
+    onSuccess: (result) => {
+      const delivered = result.status === "DELIVERED"
+      const title = `Test event ${result.status.toLowerCase()}`
+      const noResponse = delivered ? null : "No HTTP response"
+      const details = [
+        result.httpStatus ? `HTTP ${result.httpStatus}` : noResponse,
+        result.error,
+        `${result.durationMs} ms`,
+      ]
+        .filter(Boolean)
+        .join(", ")
+
+      if (delivered) {
+        notification.success(title, details)
+      } else {
+        notification.error(new Error(details), title)
+      }
+    },
+    onError: (error) => {
+      notification.error(error, "Failed to send test event")
+    },
+  })
+
   useEffect(() => {
     if (error) {
       notification.error(error, "Failed to load webhooks")
@@ -76,5 +101,6 @@ export const useWebhookConfigurations = () => {
     saveWebhookMutation,
     deleteWebhookMutation,
     revealWebhookTokenMutation,
+    testWebhookMutation,
   }
 }

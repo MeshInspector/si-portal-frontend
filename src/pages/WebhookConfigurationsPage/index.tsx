@@ -1,5 +1,5 @@
-import { DeleteOutlined, EyeInvisibleOutlined, EyeOutlined, PlusOutlined } from "@ant-design/icons"
-import { App as AntApp, Button, Empty, Modal, Table, Tooltip, Typography } from "antd"
+import { DeleteOutlined, EyeInvisibleOutlined, EyeOutlined, PlusOutlined, SendOutlined } from "@ant-design/icons"
+import { App as AntApp, Button, Empty, Modal, Space, Table, Tooltip, Typography } from "antd"
 import { useState } from "react"
 
 import "./styles.css"
@@ -14,6 +14,7 @@ import { formatDateTime } from "../../utils/format-value.util.ts"
 import { MOBILE_CARDS_TABLE_CLASS, withMobileLabels } from "../../utils/mobile-table.util.ts"
 import OrganizationTabsCard from "../OrganizationPage/OrganizationTabsCard.tsx"
 import AddWebhookModal, { type AddWebhookFormValues } from "./AddWebhookModal.tsx"
+import WebhookDeliveries from "./WebhookDeliveries.tsx"
 
 const { Paragraph, Text } = Typography
 
@@ -22,6 +23,7 @@ const WebhookConfigurationsPage = () => {
   const [revealedTokens, setRevealedTokens] = useState<Record<string, string>>({})
   const [revealingEventType, setRevealingEventType] = useState<string | null>(null)
   const [deletingEventType, setDeletingEventType] = useState<string | null>(null)
+  const [testingEventType, setTestingEventType] = useState<string | null>(null)
   const [isAddModalOpen, setIsAddModalOpen] = useState(false)
   const [savedWebhook, setSavedWebhook] = useState<WebhookConfiguration | null>(null)
 
@@ -33,6 +35,7 @@ const WebhookConfigurationsPage = () => {
     saveWebhookMutation,
     deleteWebhookMutation,
     revealWebhookTokenMutation,
+    testWebhookMutation,
   } = useWebhookConfigurations()
 
   const configuredEventTypes = new Set(webhookConfigurations.map((webhook) => webhook.eventType))
@@ -66,6 +69,11 @@ const WebhookConfigurationsPage = () => {
       onSuccess: (webhook) => setRevealedTokens((previous) => ({ ...previous, [eventType]: webhook.token })),
       onSettled: () => setRevealingEventType(null),
     })
+  }
+
+  const handleTest = (eventType: string) => {
+    setTestingEventType(eventType)
+    testWebhookMutation.mutate(eventType, { onSettled: () => setTestingEventType(null) })
   }
 
   const handleDelete = (webhook: WebhookConfigurationSummary) => {
@@ -137,14 +145,26 @@ const WebhookConfigurationsPage = () => {
       key: "actions",
       align: "right" as const,
       render: (_: unknown, record: WebhookConfigurationSummary) => (
-        <Button
-          type="text"
-          danger
-          aria-label="Delete webhook"
-          loading={deletingEventType === record.eventType}
-          icon={<DeleteOutlined />}
-          onClick={() => handleDelete(record)}
-        />
+        <Space size={4}>
+          <Tooltip title="Sends a sample event with Authorization: Bearer <token of this webhook>">
+            <Button
+              type="text"
+              loading={testingEventType === record.eventType}
+              icon={<SendOutlined />}
+              onClick={() => handleTest(record.eventType)}
+            >
+              Send test
+            </Button>
+          </Tooltip>
+          <Button
+            type="text"
+            danger
+            aria-label="Delete webhook"
+            loading={deletingEventType === record.eventType}
+            icon={<DeleteOutlined />}
+            onClick={() => handleDelete(record)}
+          />
+        </Space>
       ),
     },
   ]
@@ -174,6 +194,7 @@ const WebhookConfigurationsPage = () => {
           pagination={false}
           locale={{ emptyText: <Empty description="No webhooks yet" /> }}
         />
+        <WebhookDeliveries eventTypes={eventTypes} />
       </OrganizationTabsCard>
       <AddWebhookModal
         open={isAddModalOpen}
