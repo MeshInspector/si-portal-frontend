@@ -2,7 +2,10 @@ import type {
   WebhookConfiguration,
   WebhookConfigurationListResponse,
   WebhookConfigurationSummary,
+  WebhookDeliveriesQueryParams,
+  WebhookDeliveryPage,
   WebhookEventTypesResponse,
+  WebhookTestResult,
 } from "../types/webhook-configuration.ts"
 import { parseError } from "../utils/error.util.ts"
 import { createApiClient, resolveApiBaseUrl } from "./api-client.ts"
@@ -50,6 +53,24 @@ export class WebhookApiService {
   static async deleteWebhookConfiguration(eventType: string): Promise<void> {
     try {
       await apiClient.delete(`/v1/webhook-configurations/${eventType}`)
+    } catch (error) {
+      throw new Error(parseError(error))
+    }
+  }
+
+  static async testWebhookConfiguration(eventType: string): Promise<WebhookTestResult> {
+    try {
+      const response = await apiClient.post<WebhookTestResult>(`/v1/webhook-configurations/${eventType}/test`)
+      return response.data
+    } catch (error) {
+      throw new Error(parseError(error))
+    }
+  }
+
+  static async getWebhookDeliveries(params: WebhookDeliveriesQueryParams): Promise<WebhookDeliveryPage> {
+    try {
+      const response = await apiClient.get<WebhookDeliveryPage>("/v1/webhook-configurations/deliveries", { params })
+      return response.data
     } catch (error) {
       throw new Error(parseError(error))
     }
