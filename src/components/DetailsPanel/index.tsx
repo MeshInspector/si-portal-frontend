@@ -43,7 +43,7 @@ const DetailsPanel: React.FC<DetailsPanelProps> = ({ caseCode, withComments = fa
           },
           {
             key: "ai-jobs",
-            label: "AI jobs",
+            label: "Workflow Jobs",
             destroyOnHidden: true,
             children: <WorkflowJobsCard caseCode={caseCode} />,
           },

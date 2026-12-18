@@ -1,6 +1,6 @@
 import { useInfiniteQuery } from "@tanstack/react-query"
-import { Button, Empty, Space, Table, Tag, Typography } from "antd"
 import type { TableColumnType } from "antd"
+import { Button, Empty, Space, Table, Tag, Typography } from "antd"
 import type React from "react"
 import { useEffect } from "react"
 
@@ -22,6 +22,7 @@ const TYPE_LABELS: Record<string, string> = {
   segmentation: "Segmentation",
   articulation: "Articulation",
   "cbct-segmentation": "CBCT segmentation",
+  "final-position": "Final Position",
 }
 
 const STATUS_COLORS: Record<WorkflowJobStatus, string> = {
@@ -53,7 +54,7 @@ const WorkflowJobsCard: React.FC<WorkflowJobsCardProps> = ({ caseCode }) => {
 
   useEffect(() => {
     if (error) {
-      notification.error(error as Error, "Failed to load AI jobs")
+      notification.error(error as Error, "Failed to load workflow jobs")
     }
   }, [error, notification])
 
@@ -105,7 +106,7 @@ const WorkflowJobsCard: React.FC<WorkflowJobsCardProps> = ({ caseCode }) => {
 
   return (
     <div className="workflow-jobs-panel">
-      <div className="workflow-jobs-title">AI jobs</div>
+      <div className="workflow-jobs-title">Workflow Jobs</div>
       <Table
         dataSource={jobs}
         columns={withMobileLabels<WorkflowJob>(columns)}
@@ -114,7 +115,7 @@ const WorkflowJobsCard: React.FC<WorkflowJobsCardProps> = ({ caseCode }) => {
         loading={isLoading}
         pagination={false}
         scroll={{ x: "max-content" }}
-        locale={{ emptyText: <Empty description="No AI jobs yet" /> }}
+        locale={{ emptyText: <Empty description="No workflow jobs yet" /> }}
       />
       {hasNextPage && (
         <div className="workflow-jobs-more">
