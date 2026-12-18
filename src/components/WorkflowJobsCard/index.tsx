@@ -1,6 +1,6 @@
 import { useInfiniteQuery } from "@tanstack/react-query"
-import { Button, Empty, Space, Table, Tag, Typography } from "antd"
 import type { TableColumnType } from "antd"
+import { Button, Empty, Space, Table, Tag, Typography } from "antd"
 import type React from "react"
 import { useEffect } from "react"
 
