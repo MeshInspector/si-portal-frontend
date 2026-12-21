@@ -1,5 +1,7 @@
+import { useQuery } from "@tanstack/react-query"
 import { Card, Col, Modal, Row } from "antd"
 
+import { BillingApiService } from "../../services"
 import { PRODUCT_PRICING } from "./billing.constants.ts"
 
 interface ProductPricingModalProps {
@@ -8,6 +10,15 @@ interface ProductPricingModalProps {
 }
 
 const ProductPricingModal = ({ open, onClose }: ProductPricingModalProps) => {
+  const { data } = useQuery({
+    queryKey: ["billing", "operation-prices", "current"],
+    queryFn: BillingApiService.getCurrentOperationPrices,
+    enabled: open,
+  })
+
+  const findCredits = (operationCode: string) =>
+    data?.items.find((item) => item.operationCode === operationCode)?.effectiveCreditsCost ?? "—"
+
   return (
     <Modal
       title="Credit cost per case type"
@@ -27,7 +38,7 @@ const ProductPricingModal = ({ open, onClose }: ProductPricingModalProps) => {
             <Card className="product-pricing-card" size="small">
               <div className="product-pricing-name">{product.name}</div>
               <div className="product-pricing-credits">
-                <span className="product-pricing-credits-value">{product.credits}</span>
+                <span className="product-pricing-credits-value">{findCredits(product.operationCode)}</span>
                 <span className="product-pricing-credits-label">credits</span>
               </div>
               <div className="product-pricing-description">{product.description}</div>
