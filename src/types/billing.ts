@@ -81,3 +81,16 @@ export interface ClientTransactionListResponse {
   page: number
   pageSize: number
 }
+
+export interface OperationPriceItem {
+  operationCode: string
+  name: string
+  defaultCreditsCost: number
+  overrideCreditsCost: number | null
+  effectiveCreditsCost: number
+}
+
+export interface OperationPriceListResponse {
+  accountUid: string
+  items: OperationPriceItem[]
+}

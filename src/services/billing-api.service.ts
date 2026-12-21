@@ -6,6 +6,7 @@ import type {
   ClientsSpendSummary,
   ClientTransactionListResponse,
   ClientTransactionType,
+  OperationPriceListResponse,
 } from "../types/billing.ts"
 import { isNotFoundError, parseError } from "../utils/error.util.ts"
 import { createApiClient, resolveApiBaseUrl } from "./api-client.ts"
@@ -97,6 +98,15 @@ export class BillingApiService {
       if (isNotFoundError(error)) {
         return null
       }
+      throw new Error(parseError(error))
+    }
+  }
+
+  static async getCurrentOperationPrices(): Promise<OperationPriceListResponse> {
+    try {
+      const response = await apiClient.get<OperationPriceListResponse>("/v1/billing/operation-prices/current")
+      return response.data
+    } catch (error) {
       throw new Error(parseError(error))
     }
   }

@@ -7,7 +7,13 @@ import { useUserPermissions } from "../../contexts/AuthPermissionsContext.tsx"
 import { useNotifications } from "../../hooks/use-notifications.hook.ts"
 import { BillingApiService } from "../../services"
 import { PERMISSION_CODES } from "../../types/auth.ts"
-import { BILLING_PLANS, type BillingPlan, SALES_CONTACT_URL, TEST_BILLING_PLANS } from "./billing.constants.ts"
+import {
+  ALIGNER_OPERATION_CODE,
+  BILLING_PLANS,
+  type BillingPlan,
+  SALES_CONTACT_URL,
+  TEST_BILLING_PLANS,
+} from "./billing.constants.ts"
 import "./styles.css"
 
 const { Title, Text } = Typography
@@ -22,7 +28,21 @@ const BillingPlansPage = () => {
     queryFn: () => BillingApiService.getCurrentProfile(),
   })
 
+  const { data: operationPrices } = useQuery({
+    queryKey: ["billing", "operation-prices", "current"],
+    queryFn: BillingApiService.getCurrentOperationPrices,
+  })
+
   const currentPlanCode = profile?.currentPlanCode ?? null
+  const alignerPrice = Number(
+    operationPrices?.items.find((item) => item.operationCode === ALIGNER_OPERATION_CODE)?.effectiveCreditsCost ?? 0,
+  )
+
+  const planAnchor = (plan: BillingPlan) => {
+    if (plan.anchor) return plan.anchor
+    if (alignerPrice <= 0) return null
+    return `≈ ${Math.floor(plan.creditsPerMonth / alignerPrice)} aligner cases — or any mix of retainers & night guards`
+  }
 
   const visiblePlans = useMemo(
     () => (hasPermission(PERMISSION_CODES.ROOT_ADMIN) ? [...BILLING_PLANS, ...TEST_BILLING_PLANS] : BILLING_PLANS),
@@ -55,6 +75,7 @@ const BillingPlansPage = () => {
         <Row gutter={[24, 24]} justify="center">
           {visiblePlans.map((plan) => {
             const isCurrent = plan.code === currentPlanCode
+            const anchor = planAnchor(plan)
             return (
               <Col key={plan.code} xs={24} sm={12} lg={8} xl={6}>
                 <Card
@@ -72,7 +93,7 @@ const BillingPlansPage = () => {
                   </Text>
                   <ul className="plan-features">
                     <li>{plan.creditsPerMonth} credits / month</li>
-                    <li>{plan.anchor}</li>
+                    {anchor ? <li>{anchor}</li> : null}
                     <li>{plan.discount} cheaper than pay-as-you-go</li>
                     <li>Cancel anytime</li>
                   </ul>

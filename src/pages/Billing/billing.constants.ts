@@ -4,7 +4,7 @@ export interface BillingPlan {
   monthlyFee: number
   creditsPerMonth: number
   discount: string
-  anchor: string
+  anchor?: string
 }
 
 export interface TopupTier {
@@ -16,6 +16,8 @@ export interface TopupTier {
   effectivePerCredit: number
 }
 
+export const ALIGNER_OPERATION_CODE = "caseExport:ALIGNER"
+
 export const BILLING_PLANS: BillingPlan[] = [
   {
     code: "practice_10",
@@ -23,7 +25,6 @@ export const BILLING_PLANS: BillingPlan[] = [
     monthlyFee: 270,
     creditsPerMonth: 300,
     discount: "10%",
-    anchor: "≈ 10 aligner cases — or any mix of retainers & night guards",
   },
   {
     code: "pro_15",
@@ -31,7 +32,6 @@ export const BILLING_PLANS: BillingPlan[] = [
     monthlyFee: 380,
     creditsPerMonth: 450,
     discount: "15%",
-    anchor: "≈ 15 aligner cases — or any mix of retainers & night guards",
   },
   {
     code: "scale_30",
@@ -39,7 +39,6 @@ export const BILLING_PLANS: BillingPlan[] = [
     monthlyFee: 720,
     creditsPerMonth: 900,
     discount: "20%",
-    anchor: "≈ 30 aligner cases — or any mix of retainers & night guards",
   },
 ]
 // TODO: All the plans and topups should be fetched from the backend, we have them there.
@@ -76,7 +75,7 @@ export const TEST_TOPUP_TIERS: TopupTier[] = [
 
 export interface ProductPricing {
   name: string
-  credits: number
+  operationCode: string
   description: string
   features: string[]
 }
@@ -84,7 +83,7 @@ export interface ProductPricing {
 export const PRODUCT_PRICING: ProductPricing[] = [
   {
     name: "Aligner case",
-    credits: 30,
+    operationCode: ALIGNER_OPERATION_CODE,
     description: "Full treatment plan for one patient",
     features: [
       "Setup & staging with unlimited setups",
@@ -94,13 +93,13 @@ export const PRODUCT_PRICING: ProductPricing[] = [
   },
   {
     name: "Retainer",
-    credits: 2,
+    operationCode: "caseExport:RETAINER",
     description: "Upper & lower - 2 models + 2 direct-print files",
     features: ["Print-ready arch models", "Direct-printable retainers"],
   },
   {
     name: "Night Guard",
-    credits: 6,
+    operationCode: "caseExport:NIGHTGUARDS",
     description: "Upper & lower night-guard models",
     features: ["2 print-ready models", "Direct-print export"],
   },
