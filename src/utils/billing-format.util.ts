@@ -10,12 +10,15 @@ const OPERATION_TYPE_LABELS: Record<string, string> = {
   "CASEEXPORT:ORTHODONTICAL": "Case export: Aligner",
   "CASEEXPORT:BRACES": "Case export: Braces",
   "CASEEXPORT:ALIGNER": "Case export: Aligner",
+  "CASEEXPORT:VENEER": "Case export: Veneer",
+  "CASEEXPORT:MODEL_PREPARATION": "Case export: Model Preparation",
   "AI:SEGMENTATION_V1": "AI: Segmentation v1",
   "AI:SEGMENTATION_V2": "AI: Segmentation v2",
   "AI:ARTICULATION_V1": "AI: Articulation v1",
   "AI:ARTICULATION_V2": "AI: Articulation v2",
   "AI:CBCT_SEGMENTATION": "AI: CBCT Segmentation",
   "AI:FINAL_POSITION": "AI: Final Position",
+  "CLOUD:MODEL_PREPARATION": "Model Preparation",
 }
 
 export const formatOperationType = (value: string): string => OPERATION_TYPE_LABELS[value?.toUpperCase()] ?? value

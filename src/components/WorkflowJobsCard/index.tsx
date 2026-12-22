@@ -23,6 +23,7 @@ const TYPE_LABELS: Record<string, string> = {
   articulation: "Articulation",
   "cbct-segmentation": "CBCT segmentation",
   "final-position": "Final Position",
+  "model-preparation": "Model Preparation",
 }
 
 const STATUS_COLORS: Record<WorkflowJobStatus, string> = {
