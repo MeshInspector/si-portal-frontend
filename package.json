@@ -22,7 +22,7 @@
     "@tanstack/react-router": "1.157.15",
     "antd": "6.2.1",
     "aws-amplify": "6.16.0",
-    "axios": "1.17.0",
+    "axios": "1.22.0",
     "classnames": "2.5.1",
     "dayjs": "1.11.19",
     "oidc-client-ts": "3.4.1",
